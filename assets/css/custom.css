@@ -1,0 +1,203 @@
+/*
+	Portfolio refinements, layered on top of Massively (main.css).
+	Kept separate so the original template stays untouched.
+*/
+
+:root {
+	--ink: #212931;
+	--muted: #6b737b;
+	--faint: #9ca3af;
+	--rule: #eeeeee;
+}
+
+/* Pages
+---------------------------------------------------- */
+
+/* Inner pages have no intro, so the header only spaces the nav. */
+#header.compact {
+	height: 2rem;
+}
+
+#main > .post.page {
+	padding-top: 5.5rem;
+	padding-bottom: 5rem;
+}
+
+.post .lede {
+	font-size: 2.2rem;
+}
+
+.post .section-title {
+	margin-bottom: 2.25rem;
+}
+
+.post hr {
+	margin: 3.5rem 0 3.75rem 0;
+}
+
+.post .sep {
+	color: #c3c8cd;
+	font-style: normal;
+	font-weight: 300;
+	margin: 0 0.4em;
+}
+
+@media screen and (max-width: 736px) {
+
+	#main > .post.page {
+		padding: 3.5rem 2rem 2.5rem 2rem;
+	}
+
+	.post .lede {
+		font-size: 1.75rem;
+	}
+
+	/* Justified text leaves wide gaps in narrow columns. */
+	#main p {
+		text-align: left;
+	}
+
+	#main header.major > p {
+		text-align: center;
+	}
+
+}
+
+/* Entries (experience, publications, education)
+---------------------------------------------------- */
+
+.entry {
+	margin: 0 0 2.75rem 0;
+}
+
+.entry:last-child {
+	margin-bottom: 0;
+}
+
+.entry-title {
+	font-family: "Merriweather", Georgia, serif;
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0;
+	line-height: 1.6;
+	text-transform: none;
+	margin: 0 0 0.3rem 0;
+}
+
+.entry-title .org {
+	font-style: italic;
+}
+
+.entry-meta {
+	color: var(--muted);
+	font-size: 0.8rem;
+	letter-spacing: 0.02em;
+	line-height: 1.8;
+	margin: 0 0 1rem 0;
+	text-align: left !important;
+}
+
+.entry-meta:last-child {
+	margin-bottom: 0;
+}
+
+.entry > p:last-child {
+	margin-bottom: 0;
+}
+
+.entry ul,
+.post .tight {
+	margin: 0;
+}
+
+.entry ul li,
+.post .tight li {
+	line-height: 1.95;
+	margin-bottom: 0.45rem;
+}
+
+.entry ul li:last-child,
+.post .tight li:last-child {
+	margin-bottom: 0;
+}
+
+.entry ul li::marker,
+.post .tight li::marker {
+	color: #a3a9af;
+}
+
+.post .tight + p {
+	margin-top: 2rem;
+}
+
+/* Autograder: before/after grading time
+---------------------------------------------------- */
+
+.compare {
+	border-bottom: solid 2px var(--rule);
+	border-top: solid 2px var(--rule);
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	margin: 0 0 2.5rem 0;
+}
+
+.compare > div {
+	padding: 2rem 2rem 1.75rem 0;
+}
+
+.compare > div + div {
+	border-left: solid 2px var(--rule);
+	padding-left: 2rem;
+}
+
+.compare .figure {
+	display: block;
+	font-family: "Source Sans Pro", Helvetica, sans-serif;
+	font-size: 3rem;
+	font-weight: 900;
+	letter-spacing: 0.04em;
+	line-height: 1;
+	margin: 0.5rem 0 1rem 0;
+	text-transform: uppercase;
+}
+
+.compare s.figure {
+	color: var(--faint);
+	text-decoration-color: var(--ink);
+	text-decoration-thickness: 3px;
+}
+
+.compare p {
+	font-size: 0.8rem;
+	line-height: 1.8;
+	margin: 0;
+	text-align: left;
+}
+
+@media screen and (max-width: 736px) {
+
+	.compare {
+		grid-template-columns: 1fr;
+	}
+
+	.compare > div {
+		padding: 1.5rem 0;
+	}
+
+	.compare > div + div {
+		border-left: 0;
+		border-top: solid 2px var(--rule);
+		padding-left: 0;
+	}
+
+	.compare .figure {
+		font-size: 2.4rem;
+	}
+
+}
+
+/* Projects page: featured label is longer than a date. */
+.post.featured header.major > .date:before,
+.post.featured header.major > .date:after {
+	width: calc(50% - 8.5rem);
+}

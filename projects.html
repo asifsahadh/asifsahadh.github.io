@@ -4,13 +4,15 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-        <link rel="shortcut icon" type="image/x-icon" href="images/logo.png"/>
-		<title>Asif Sahadh - Projects</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<title>Asif Sahadh - Projects</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Projects by Mohammed Asif Sahadh: Autograder, transformer models, RAG pipelines, NLP systems and more." />
+		<link rel="shortcut icon" type="image/x-icon" href="images/logo.png"/>
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
@@ -19,27 +21,28 @@
 			<div id="wrapper" class="fade-in">
 
 				<!-- Header --> <!-- unnecessary actually -->
-					<header id="header" style="height: 2rem;">
-						<a></a>
-					</header> 
+					<header id="header" class="compact">
+						<a href="index.html"></a>
+					</header>
 
 				<!-- Nav -->
 					<nav id="nav">
 						<ul class="links">
 							<li><a href="index.html">About Me</a></li>
+							<li><a href="autograder.html">Autograder</a></li>
 							<li class="active"><a href="projects.html">Projects</a></li>
-							<li><a href="index.html#experience">Experience</a></li>
-							<li><a href="index.html#publications">Publications</a></li>
-							<li><a href="index.html#education">Education</a></li>
+							<li><a href="experience.html">Experience</a></li>
+							<li><a href="publications.html">Publications</a></li>
+							<li><a href="education.html">Education</a></li>
 						</ul>
 						<ul class="icons">
 							<li>
-								<a href="https://www.linkedin.com/in/asifsahadh/" target="_blank" class="icon brands fa-linkedin">
+								<a href="https://www.linkedin.com/in/asifsahadh/" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin">
 									<span class="label">LinkedIn</span>
 								</a>
 							</li>
 							<li>
-								<a href="https://github.com/asifsahadh" target="_blank" class="icon brands fa-github">
+								<a href="github.html" target="_blank" class="icon brands fa-github">
 									<span class="label">GitHub</span>
 								</a>
 							</li>
@@ -57,35 +60,33 @@
 						<!-- Featured Post -->
 							<article class="post featured">
 								<header class="major">
-									<span class="date">Oct 28, 2025</span>
-									<h2>
-										<a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank" style="font-size: 0.8em;">
-											Transformer Based Chess Move Predictor
-										</a>
-									</h2>
-									<p style="margin-bottom: 3.5em;"> <!-- consistent spacing added -->
-										Using roughly 2.5 million samples of chess game data, I pre-trained a Transformer to predict chess moves. It was fascinating to see it handle checkmates, recognize cases where multiple knights could move to the same square (and adapt the notation accordingly), know when to castle, and even attempt to dodge a queen’s attack. It’s far from perfect and nowhere near Stockfish, but watching it “think” was fascinating.
-									</p>
+									<span class="date">Independent Project</span>
+									<h2><a href="https://autograder.co.in/" target="_blank" rel="noopener noreferrer">Autograder</a></h2>
+									<p>An AI system that grades handwritten answer sheets against the teacher's own answer key, turning hours of grading into minutes. Teachers upload the question paper, scans or phone photos of the answer sheets, and a rubric; Autograder reads the handwriting, checks each answer against the key and returns marks, remarks and feedback for every student. Designed and built independently, from the grading pipeline to the web app.</p>
 								</header>
 
-								<a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank"
-									style="display: inline-block; border-radius: 8px; overflow: hidden; margin-bottom: 1.9em; margin-top: -1.75em;">
-									<img src="images/chess2.png"
-										alt=""
-										style="display: block; width: 100%; height: auto; border-radius: 8px; transition: transform 0.3s ease;"
-										onmouseover="this.style.transform='scale(1.02)'"
-										onmouseout="this.style.transform='scale(1)'" 
-									/>
-								</a>
 
 								<ul class="actions special">
-									<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank" class="button large">View on LinkedIn</a></li>
+									<li><a href="https://autograder.co.in/" target="_blank" rel="noopener noreferrer" class="button large primary">Visit autograder.co.in</a></li>
+									<li><a href="autograder.html" class="button large">Read more</a></li>
 								</ul>
 
 							</article>
 
 						<!-- Posts -->
 							<section class="posts">
+
+								<article>
+									<header>
+										<span class="date">Oct 28, 2025</span>
+										<h2><a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank">Transformer Based Chess Move Predictor</a></h2>
+									</header>
+									<a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank" class="image fit"><img src="images/chess2.png" alt="Chess move predictor playing a game on chess.com" /></a>
+									<p>Using roughly 2.5 million samples of chess game data, I pre-trained a Transformer to predict chess moves. It was fascinating to see it handle checkmates, recognize cases where multiple knights could move to the same square (and adapt the notation accordingly), know when to castle, and even attempt to dodge a queen’s attack. It’s far from perfect and nowhere near Stockfish, but watching it “think” was fascinating.</p>
+									<ul class="actions special">
+										<li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7388903629254090752/" target="_blank" class="button">View on LinkedIn</a></li>
+									</ul>
+								</article>
 
 								<article>
 									<header>
@@ -179,13 +180,13 @@
 						<section class="split contact">
 							<section>
 								<h3>Email</h3>
-								<p><a href="https://mail.google.com/mail/?view=cm&to=asifsahadh@gmail.com" target="_blank">asifsahadh3@gmail.com</a></p>
+								<p><a href="https://mail.google.com/mail/?view=cm&to=asifsahadh3@gmail.com" target="_blank" rel="noopener noreferrer">asifsahadh3@gmail.com</a></p>
 							</section>
 							<section>
 								<h3>Social</h3>
 								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/asifsahadh/" target="_blank" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/asifsahadh" class="icon brands alt fa-github" target="_blank"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/asifsahadh/" target="_blank" rel="noopener noreferrer" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
+									<li><a href="github.html" class="icon brands alt fa-github" target="_blank"><span class="label">GitHub</span></a></li>
 								</ul>
 							</section>
 						</section>
