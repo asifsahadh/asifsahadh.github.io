@@ -3,7 +3,7 @@
 
 <head>
 	<meta charset="utf-8" />
-	<title>Asif Sahadh | Data Scientist</title>
+	<title>Asif Sahadh Portfolio</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="description" content="Mohammed Asif Sahadh, Data Scientist at ExactSpace. Machine learning, process optimisation and natural language processing. Creator of Autograder." />
 	<!-- Trial version: keep it out of search results until it replaces the main site. -->
@@ -23,6 +23,13 @@
 	<!-- Bar -->
 	<header class="bar">
 		<a class="bar__mark" href="#top">Asif Sahadh</a>
+		<!-- Optimiser readout: the page is one long descent. Fixed bottom-right on
+		     larger screens; on phones it sits in this bar, between the name and Menu. -->
+		<div class="hud" aria-hidden="true">
+			<span class="hud__section" data-hud-section>Index</span>
+			<span>step <b data-hud-step>0000</b></span>
+			<span>loss <b data-hud-loss>1.0000</b></span>
+		</div>
 		<nav class="bar__nav" aria-label="Sections">
 			<a href="#about">About</a>
 			<a href="#work">Experience</a>
@@ -45,13 +52,6 @@
 			<a href="#education"><span>06</span>Education</a>
 			<a href="#contact"><span>07</span>Contact</a>
 		</nav>
-	</div>
-
-	<!-- Optimiser readout: the page is one long descent. -->
-	<div class="hud" aria-hidden="true">
-		<span class="hud__section" data-hud-section>Index</span>
-		<span>step <b data-hud-step>0000</b></span>
-		<span>loss <b data-hud-loss>1.0000</b></span>
 	</div>
 
 	<main>
@@ -129,21 +129,19 @@
 						</div>
 						<div class="role__body">
 							<h3 class="role__title">Data Scientist <em>ExactSpace</em></h3>
-							<ul>
-								<li>Worked on machine learning based chiller optimisation pipelines for industrial
-									cooling systems, that is projected to achieve an average specific power improvement
-									of approximately 32% relative to historical operation through optimal setpoint
-									recommendations.</li>
-								<li>Developed closed-loop control pipelines combining custom-made PIDs, multi-model ANN
-									frameworks, transformer models, and solver-based optimisation to support WHRS
-									(Waste Heat Recovery System) optimisation.</li>
-								<li>Built merit order optimisation models to determine optimal load distribution under
-									varying environmental and plant conditions to support adaptive and highly efficient
-									plant operation.</li>
-								<li>Worked on implementing High Availability (HA) mechanisms for the organization’s
-									database system using Rust and SQLite-based architectures to enable synchronized
-									failover recovery and improved system reliability during node failures.</li>
-							</ul>
+							<div class="role__text">
+								<p>Worked on machine learning based chiller optimisation pipelines for industrial cooling
+									systems, that is projected to achieve an average specific power improvement of
+									approximately 32% relative to historical operation through optimal setpoint
+									recommendations. Developed closed-loop control pipelines combining custom-made PIDs,
+									multi-model ANN frameworks, transformer models, and solver-based optimisation to support
+									WHRS (Waste Heat Recovery System) optimisation. Built merit order optimisation models to
+									determine optimal load distribution under varying environmental and plant conditions to
+									support adaptive and highly efficient plant operation.</p>
+								<p>Worked on implementing High Availability (HA) mechanisms for the organization’s database
+									system using Rust and SQLite-based architectures to enable synchronized failover recovery
+									and improved system reliability during node failures.</p>
+							</div>
 						</div>
 					</li>
 
@@ -154,22 +152,19 @@
 						</div>
 						<div class="role__body">
 							<h3 class="role__title">AI Intern <em>Amygda</em></h3>
-							<ul>
-								<li>Researched & developed reliable Agents, Retrieval-Augmented Generation (RAG) systems
-									& solutions based on Generative AI & NLP for deployment in the transportation
-									sector.</li>
-								<li>Designed and implemented 2 pipelines incorporating Vision-Language Models (VLMs),
-									including a RAG pipeline that answers user queries from domain-specific imagery
-									across 6 volumes of engineering documentation.</li>
-								<li>Enhanced an existing Time Series Agent by making user query retrieval more
-									deterministic while reducing token consumption by ~35%, lowering operational
-									costs.</li>
-								<li>Explored & evaluated several open-source VLMs optimized for local deployment,
-									carefully balancing performance & resource trade-offs.</li>
-								<li>Improved the existing agentic framework using LangGraph by integrating
-									Human-in-the-Loop (HITL) only when essential, thereby increasing response
-									accuracy.</li>
-							</ul>
+							<div class="role__text">
+								<p>Researched & developed reliable Agents, Retrieval-Augmented Generation (RAG) systems &
+									solutions based on Generative AI & NLP for deployment in the transportation sector.
+									Designed and implemented 2 pipelines incorporating Vision-Language Models (VLMs),
+									including a RAG pipeline that answers user queries from domain-specific imagery across 6
+									volumes of engineering documentation.</p>
+								<p>Enhanced an existing Time Series Agent by making user query retrieval more deterministic
+									while reducing token consumption by ~35%, lowering operational costs. Explored &
+									evaluated several open-source VLMs optimized for local deployment, carefully balancing
+									performance & resource trade-offs. Improved the existing agentic framework using
+									LangGraph by integrating Human-in-the-Loop (HITL) only when essential, thereby
+									increasing response accuracy.</p>
+							</div>
 						</div>
 					</li>
 				</ol>
@@ -396,7 +391,7 @@
 				</ul>
 
 				<footer class="foot">
-					<p>© 2026 Mohammed Asif Sahadh</p>
+					<p>Mohammed Asif Sahadh Portfolio</p>
 					<p>Bengaluru <span data-local-time>--:--</span> IST</p>
 					<p class="foot__converged">loss <b>0.0007</b> · converged</p>
 					<p>Favicon: <a href="https://www.vecteezy.com" target="_blank" rel="noopener noreferrer">Vecteezy</a></p>

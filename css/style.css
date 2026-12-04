@@ -669,25 +669,13 @@ html.js .prose p[data-read].on {
 	color: var(--dim);
 }
 
-.role ul {
-	max-width: 70ch;
+.role__text {
+	max-width: 66ch;
 	color: var(--text);
 }
 
-.role li {
-	position: relative;
-	padding-left: 1.75rem;
-}
-
-.role li + li {
-	margin-top: 0.8rem;
-}
-
-.role li::before {
-	content: "-";
-	position: absolute;
-	left: 0;
-	color: var(--dim);
+.role__text p + p {
+	margin-top: 1rem;
 }
 
 /* Autograder
@@ -1069,15 +1057,19 @@ html.is-pinned .ag .label {
 	font-size: clamp(5rem, 9vw, 9rem);
 	line-height: 0.9;
 	letter-spacing: -0.04em;
-	color: transparent;
-	-webkit-text-stroke: 1px rgba(232, 227, 217, 0.35);
+	--hl: 0;
+	color: rgba(77, 124, 255, var(--hl));
+	-webkit-text-stroke: 1px color-mix(in srgb, var(--accent) calc(var(--hl) * 100%), rgba(232, 227, 217, 0.35));
 	margin-bottom: 1.5rem;
-	transition: -webkit-text-stroke-color 0.5s, color 0.5s;
 }
 
-.card:hover .card__num {
-	color: var(--accent);
-	-webkit-text-stroke-color: var(--accent);
+@media (hover: hover) {
+
+	.card:hover .card__num {
+		color: var(--accent);
+		-webkit-text-stroke-color: var(--accent);
+	}
+
 }
 
 .card__meta {
@@ -1415,6 +1407,16 @@ html.is-pinned .card {
 		position: static;
 	}
 
+	.about__body {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.facts > div:first-child {
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--line);
+	}
+
 	.prose p {
 		max-width: none;
 	}
@@ -1461,9 +1463,37 @@ html.is-pinned .card {
 		padding-left: 44px;
 	}
 
-	/* the step/loss chip would sit on top of body text on a phone */
+	/* phones: the readout sits in the top bar, between the name and Menu,
+	   so it never covers body text */
 	.hud {
-		display: none;
+		position: static;
+		gap: 0.9rem;
+		padding: 0;
+		font-size: 10px;
+		letter-spacing: 0.06em;
+		background: none;
+		white-space: nowrap;
+	}
+
+	html.hud-light .hud {
+		color: var(--dim);
+		background: none;
+	}
+
+	html.hud-light .hud b {
+		color: var(--bone);
+	}
+
+	html.bar-light .hud {
+		color: rgba(21, 21, 19, 0.55);
+	}
+
+	html.bar-light .hud b {
+		color: var(--ink);
+	}
+
+	html.menu-open .hud {
+		opacity: 0;
 	}
 
 	.hero__meta--right {
@@ -1513,6 +1543,15 @@ html.is-pinned .card {
 		opacity: 1;
 		transform: none;
 		transition: none;
+	}
+
+}
+
+/* Very narrow phones: keep just the loss in the bar */
+@media (max-width: 359px) {
+
+	.hud > span:nth-child(2) {
+		display: none;
 	}
 
 }

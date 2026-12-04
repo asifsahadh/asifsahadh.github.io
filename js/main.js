@@ -285,6 +285,18 @@
 
 	let trackDist = 0;
 	let cardCentres = [];
+	let cardW = 1;
+	const cardNums = cards.map(c => $(".card__num", c));
+	const cardHl = cards.map(() => -1);
+	// Touch screens light the number in view; mouse devices light it on hover instead.
+	const touch = matchMedia("(hover: none)").matches;
+	// 0..1 glow for a card's number, eased, written only when it changes
+	const light = (i, t) => {
+		t = clamp(t);
+		t = reduce ? (t > 0.5 ? 1 : 0) : t * t * (3 - 2 * t);
+		const v = Math.round(t * 100) / 100;
+		if (v !== cardHl[i]) { cardHl[i] = v; cardNums[i].style.setProperty("--hl", v); }
+	};
 	let currentSection = "";
 	let lastCount = "";
 
@@ -299,6 +311,7 @@
 			trackDist = Math.max(0, track.scrollWidth - vw);
 			projects.style.height = `${trackDist + vh}px`;
 			cardCentres = cards.map(c => c.offsetLeft + c.offsetWidth / 2);
+			cardW = cards[0] ? cards[0].offsetWidth : 1;
 		} else {
 			projects.style.height = "";
 			track.style.transform = "";
@@ -360,14 +373,21 @@
 			const r = ag.getBoundingClientRect();
 			if (pinned) p = clamp(-r.top / (r.height - vh));
 			else {
-				const c = race.getBoundingClientRect();
-				p = clamp((vh * 0.85 - c.top) / (vh * 0.75));
+				// Clock starts once the Autograder lane (the lower one) is well on screen,
+				// so both piles are visible while they are graded.
+				const a = lanes[1].el.getBoundingClientRect();
+				// ...and ends as the clock reaches the top bar, so the final time is still in view
+				// on any phone height.
+				const ck = elapsed.parentElement.getBoundingClientRect();
+				const end = 72 + (a.top - ck.top);
+				p = clamp((vh * 0.8 - a.top) / Math.max(150, vh * 0.8 - end));
 			}
 			if (reduce) p = 1;
 			// Time runs slowly at first so Autograder's few minutes are visible,
 			// then speeds up through the rest of the 4.8 hours.
 			const q = clamp((p - 0.06) / 0.84);
-			const T = HAND * Math.pow(q, 2.4);
+			// Steeper on phones: the scroll is short there, so Autograder needs a bigger share of it.
+			const T = HAND * Math.pow(q, pinned ? 2.4 : 4.5);
 			elapsed.textContent = fmt(T);
 			lanes.forEach(L => {
 				const n = Math.min(30, Math.floor((30 * T) / L.total + 1e-9));
@@ -405,10 +425,15 @@
 						const sx = c + x;
 						const d = Math.abs(sx - vw / 2);
 						if (d < bestD) { bestD = d; best = i; }
+						if (touch) light(i, 1 - d / (cardW * 0.85));
 					});
 					const label = String(best + 1).padStart(2, "0");
 					if (label !== lastCount) count.textContent = lastCount = label;
 				} else {
+					if (touch) cards.forEach((c, i) => {
+						const cr = c.getBoundingClientRect();
+						light(i, 1 - Math.abs(cr.top + cr.height * 0.35 - vh / 2) / (vh * 0.42));
+					});
 					lastCount = lastCount || "01";
 				}
 			}
