@@ -269,9 +269,7 @@
 	const projects = $(".projects");
 	const track = $("[data-track]");
 	const cards = $$(".card");
-	const cardNums = cards.map(c => $(".card__num", c));
 	const count = $("[data-count]");
-	const speeds = $$("[data-speed]").map(el => ({ el, k: parseFloat(el.dataset.speed) }));
 	const sections = $$("main > section");
 	const navLinks = $$(".bar__nav a");
 	const hudSection = $("[data-hud-section]");
@@ -407,31 +405,14 @@
 						const sx = c + x;
 						const d = Math.abs(sx - vw / 2);
 						if (d < bestD) { bestD = d; best = i; }
-						cardNums[i].style.transform = `translate3d(${(sx - vw / 2) * -0.12}px, 0, 0)`;
 					});
 					const label = String(best + 1).padStart(2, "0");
 					if (label !== lastCount) count.textContent = lastCount = label;
 				} else {
-					cards.forEach((c, i) => {
-						const cr = c.getBoundingClientRect();
-						if (cr.bottom > 0 && cr.top < vh) {
-							cardNums[i].style.transform = `translate3d(${(cr.top + cr.height / 2 - vh / 2) * 0.08}px, 0, 0)`;
-						}
-					});
 					lastCount = lastCount || "01";
 				}
 			}
 			if (!lastCount) lastCount = "01";
-		}
-
-		// Generic parallax
-		if (!reduce) {
-			speeds.forEach(({ el, k }) => {
-				const r = el.parentElement.getBoundingClientRect();
-				if (r.bottom > -200 && r.top < vh + 200) {
-					el.style.transform = `translate3d(0, ${(r.top + r.height / 2 - vh / 2) * k}px, 0)`;
-				}
-			});
 		}
 
 		// HUD: one long descent from loss 1.0 to convergence at the footer

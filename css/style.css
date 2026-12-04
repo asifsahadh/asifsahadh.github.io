@@ -1072,7 +1072,6 @@ html.is-pinned .ag .label {
 	color: transparent;
 	-webkit-text-stroke: 1px rgba(232, 227, 217, 0.35);
 	margin-bottom: 1.5rem;
-	will-change: transform;
 	transition: -webkit-text-stroke-color 0.5s, color 0.5s;
 }
 
